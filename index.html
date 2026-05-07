@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shivark Works</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#0f172a;
+  --primary:#4a90e2;
+  --accent:#06b6d4;
+  --card:#1e293b;
+  --text:#fff;
+}
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:var(--bg);
+  color:var(--text);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* 🌈 Animated header */
+header{
+  padding:90px 20px;
+  background:linear-gradient(270deg,var(--primary),var(--accent),var(--primary));
+  background-size:600% 600%;
+  animation: gradientMove 8s ease infinite;
+}
+
+h1{
+  font-size:52px;
+  margin:0;
+  animation: popIn 1s ease;
+}
+
+/* 🧊 Cards */
+.card{
+  background:var(--card);
+  margin:15px auto;
+  padding:20px;
+  max-width:600px;
+  border-radius:14px;
+  text-align:left;
+  opacity:0;
+  transform:translateY(40px);
+  transition:0.5s ease;
+}
+
+.card:hover{
+  transform:scale(1.03);
+  border:1px solid var(--primary);
+  box-shadow:0 0 20px rgba(74,144,226,0.3);
+}
+
+/* 📝 Contact Form */
+.form-box{
+  background:var(--card);
+  margin:30px auto;
+  padding:25px;
+  max-width:600px;
+  border-radius:14px;
+  text-align:left;
+}
+
+input, select, textarea{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  border:none;
+  border-radius:8px;
+  background:#0f172a;
+  color:white;
+  box-sizing:border-box;
+}
+
+textarea{
+  resize:none;
+  height:120px;
+}
+
+/* button */
+button{
+  margin-top:20px;
+  padding:12px 28px;
+  border:none;
+  background:var(--primary);
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:var(--accent);
+  color:black;
+  transform:scale(1.05);
+  box-shadow:0 0 15px rgba(6,182,212,0.5);
+}
+
+/* footer */
+footer{
+  margin-top:50px;
+  padding:20px;
+  opacity:0.7;
+  text-align:center;
+}
+
+/* animations */
+@keyframes gradientMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+@keyframes popIn{
+  from{opacity:0; transform:scale(0.8)}
+  to{opacity:1; transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Shivark Works</h1>
+  <p>Creators • Influencers • Discord Management</p>
+</header>
+
+<div class="card">
+  <h2>Creator Management</h2>
+  <p>Growth, strategy, uploads, improvement</p>
+</div>
+
+<div class="card">
+  <h2>Influencer Management</h2>
+  <p>Audience growth, content strategy</p>
+</div>
+
+<div class="card">
+  <h2>Discord Server Management</h2>
+  <p>Moderation, roles, community setup</p>
+</div>
+
+<div class="card">
+  <h2>Discord Server Development</h2>
+  <p>Full setup, bots, customization</p>
+</div>
+
+<p>🚀 New Services Coming Soon...</p>
+
+<!-- 📝 Contact Section -->
+<div class="form-box">
+  <h2>Email Us</h2>
+
+  <p style="opacity:0.8;">
+    Discord Contact: <b>@shivark.lly</b>
+  </p>
+
+  <input type="text" placeholder="Your Name">
+
+  <input type="email" placeholder="Your Email">
+
+  <select>
+    <option>Service Interested In</option>
+    <option>Creator Management</option>
+    <option>Influencer Management</option>
+    <option>Discord Server Management</option>
+    <option>Discord Server Development</option>
+  </select>
+
+  <textarea placeholder="Write your message here..."></textarea>
+
+  <button onclick="alert('Thanks for contacting Shivark Works!')">
+    Submit
+  </button>
+</div>
+
+<footer>
+  © 2026 Shivark Works
+</footer>
+
+<script>
+// 🟢 scroll animation
+const cards = document.querySelectorAll(".card");
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity = "1";
+      entry.target.style.transform = "translateY(0)";
+    }
+  });
+});
+
+cards.forEach(c => observer.observe(c));
+</script>
+
+</body>
+</html>
